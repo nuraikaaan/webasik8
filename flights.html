@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Checker</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">Flight Reservation System</div>
+    <div class="nav-links">
+      <a href="index.html" class="text-white mx-2">Home</a>
+      <a href="services.html" class="text-white mx-2">Services</a>
+      <a href="flights.html" class="text-white mx-2">Flights</a>
+      <a href="contact.html" class="text-white mx-2">Contact</a>
+      <a href="team.html" class="text-white mx-2">Team</a>
+    </div>
+  </header>
+
+  <!-- Main Section -->
+  <main class="container mt-5 text-center">
+    <h2>✈️ Flight Checker</h2>
+    <p>Enter your departure city to see available flights.</p>
+
+    <div class="form-group mt-4">
+      <input type="text" id="departureInput" class="form-control" placeholder="Enter departure city" />
+      <button onclick="searchFlights()" class="btn btn-primary mt-3">Search Flights</button>
+    </div>
+
+    <div id="flightResults" class="mt-4 p-4 bg-light rounded shadow-sm"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="portfolio-footer">
+    © 2025 Nurai’s Portfolio | All rights reserved
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    const flights = [
+      { from: "Almaty", to: "Astana", time: "13:10", price: "₸4500" },
+      { from: "Almaty", to: "Dubai", time: "16:30", price: "₸32000" },
+      { from: "Astana", to: "Istanbul", time: "09:45", price: "₸27000" },
+      { from: "Astana", to: "London", time: "22:00", price: "₸55000" },
+      { from: "Shymkent", to: "Moscow", time: "18:15", price: "₸38000" }
+    ];
+
+    function searchFlights() {
+      const input = document.getElementById("departureInput").value.trim().toLowerCase();
+      const results = flights.filter(flight => flight.from.toLowerCase() === input);
+
+      const container = document.getElementById("flightResults");
+      if (results.length === 0) {
+        container.innerHTML = `<p>No flights found from "${input}".</p>`;
+        return;
+      }
+
+      let html = `<h4>Available Flights from ${input.charAt(0).toUpperCase() + input.slice(1)}</h4>`;
+      html += "<ul class='list-group'>";
+      results.forEach(flight => {
+        html += `<li class='list-group-item'>
+          ✈️ <strong>${flight.from}</strong> → <strong>${flight.to}</strong><br>
+          🕒 Departure: ${flight.time} | 💸 Price: ${flight.price}
+        </li>`;
+      });
+      html += "</ul>";
+      container.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
